@@ -1,0 +1,15 @@
+extends base.pug 
+block title 
+    title post edit successful! 
+
+block content 
+    #edit_post_success
+        h1.error edit post success 
+        p the blog post has been updated successfully 
+        p you can view the post using the link below: 
+        br
+        form#viewPost(action=`/post/${post.id}`)
+            button.custom_button(type="submit") view post
+
+        br
+        img(src="https://i.pinimg.com/736x/25/2a/e3/252ae36ffdd2b1687e5e1e00f78f0ff0.jpg" alt="hanako success!" width="400px")

@@ -1,0 +1,28 @@
+extends base.pug 
+block title 
+    title 10:36
+block content
+    #newForm
+        h1.error make a new post 
+        form#newPostForm(action="/new" method="POST")
+            label(for="title") title of post: 
+            input#title(name="title", type="text", required)
+            label(for="post_text") content of post:
+            textarea#post_text(name="post_text", rows="6", cols="35", required)
+            button.custom_button#submitButton(type="submit") submit
+        br
+        #postSuccess(hidden)
+            h3.error#status post created! 
+            p.successPost(hidden) you can view the post using the link below: 
+            form#viewPost.successPost(action=`/post/` hidden)
+                button.custom_button(type="submit") view post
+    #post_sidebar_imgs
+        img.sidebar_img(src="https://64.media.tumblr.com/4b2c52d2acc1862480cabcee1846a5cb/c7f265483bbf96c2-64/s1280x1920/82672cabc04dd6e90072f2c7bdf6b59a55a3fa32.jpg" alt="sidebar img1")
+        img.sidebar_img(src="https://i.pinimg.com/736x/71/97/0f/71970fe39e43327e25bbe454e7fde875.jpg" alt="sidebar img 2")
+        img.sidebar_img(src="https://i.pinimg.com/736x/6b/86/cb/6b86cbea9b7897637d375e8d85fa74ae.jpg" alt=" sidebar img3")
+        img.sidebar_img(src="https://64.media.tumblr.com/26d0b5605d230b300548b041a88802b1/249c0304587a1b4e-b9/s1280x1920/29697709190e93ad925bf11b98434656be40beee.jpg" alt="sidebar img4")
+    #post_sidebar_imgs_left 
+        img.sidebar_img(src="https:/64.media.tumblr.com/99396f2efd70cf1e9b7595a4be0c3ec3/99795c895fc0e3b0-c3/s1280x1920/5b650427c04d385b8e6f9f8f4078ff3db32b350d.jpg" alt="sidebar img1")
+        img.sidebar_img(src="https://i.pinimg.com/1200x/d1/05/1d/d1051dacad74a702ff427e1288c2b513.jpg" alt="sidebar img2")
+        img.sidebar_img(src="https://i.pinimg.com/736x/93/7e/05/937e05c05bde8e43f8f078b0df53a78d.jpg" alt="sidebar img3")
+    script(src="/js/new_post.js", defer)

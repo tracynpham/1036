@@ -1,0 +1,64 @@
+extends base.pug
+block title 
+    title post ##{post.id}
+block content 
+    #aboutMe 
+        h2.error  ଘ(੭ˊᵕˋ)੭*ੈ✩‧₊˚
+        h3.error 10:36 is an exploration of thoughts, fashion, music, beauty, and more
+        br
+        #photos 
+            img.icon(src="https://i.pinimg.com/736x/2c/a5/2e/2ca52ecd1903d6ec9009eff5d504cd2c.jpg" alt="futaba")
+            img.icon(src="https://i.pinimg.com/736x/45/cb/e8/45cbe8191d0ec2b1828edf7cc2901bb9.jpg" alt="f5ve")
+            img.icon(src="https://i.pinimg.com/1200x/a3/54/c3/a354c3a0fe302a878f35c6c0303da0ca.jpg" alt="video game")
+    #single_post 
+        #post_buttons 
+            button.custom_button#edit_button edit 
+            button.custom_button#delete_button delete
+        h1.post_info#single_post_title #{post.title}
+        p.post_info#single_post_text #{post.post_text}
+        br
+        br
+        p.post_info.post_time #{post.pub_date}
+    #commentsection 
+            h2 comments
+            hr
+            #comments
+                each comment in comments 
+                    .comment
+                        h2.post_info.post_text #{comment.comment_name}
+                        p.post_info.post_text #{comment.comment_text}
+                        button.custom_button.x_button(data-id=comment.id) x
+                    hr
+    #changes 
+        form#editForm(action="/edit_post", method="POST")
+            input(type="hidden" name="id" value=post.id)
+            h1 edit post
+            label(for="title") title of post: 
+            input#title(name="title", type="text", value=post.title required)
+            label(for="post_text") text of post
+            textarea#post_text(name="post_text", rows="6", cols="35", required)=post.post_text
+            #editButtons 
+                button.custom_button(type="submit") edit 
+                button.custom_button#cancelEdit(type="button") cancel edit
+        #deleteForm 
+            strong are you sure you want to delete this post?
+            #deleteButtons
+                button.custom_button#deletePost(data-id=post.id) delete post 
+                button.custom_button#cancelDelete cancel
+        #deleteStatus(hidden)
+            h3#post_status post deleted successfully!
+    form#commentForm(action=`/comment` method="POST")
+            h3 add comment
+            input(type="hidden" name="post_id", value=post.id)
+
+            label(for="comment_name") commenter name: 
+            input#comment_name(name="comment_name", type="text", required)
+
+            label(for="comment_text") comment: 
+            textarea#comment_text(name=comment_text, rows="6", cols="35", required)
+
+            button.custom_button#addComment(type="submit" data-id=post.id) submit comment
+
+
+    a#newpost(href="/new") make new post
+    script(src="/js/post.js", defer)

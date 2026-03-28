@@ -1,0 +1,39 @@
+extends base.pug 
+block title 
+    title blog collection   
+block content 
+    h1#recent_header page ##{page}
+    #aboutMe 
+        h2.error  ଘ(੭ˊᵕˋ)੭*ੈ✩‧₊˚
+        h3.error 10:36 is an exploration of thoughts, fashion, music, beauty, and more
+        br
+        #photos 
+            img.icon(src="https://i.pinimg.com/736x/2c/a5/2e/2ca52ecd1903d6ec9009eff5d504cd2c.jpg" alt="futaba")
+            img.icon(src="https://i.pinimg.com/736x/45/cb/e8/45cbe8191d0ec2b1828edf7cc2901bb9.jpg" alt="f5ve")
+            img.icon(src="https://i.pinimg.com/1200x/a3/54/c3/a354c3a0fe302a878f35c6c0303da0ca.jpg" alt="video game")
+    #posts 
+        each post in posts
+            .post
+                h2.post_info.post_text 
+                    a(href=`/post/${post.id}`) #{post.title}
+                if post.post_text.length < 80
+                    p.post_info.post_text #{post.post_text}
+                else
+                    p.post_info.post_text #{post.post_text.substring(0, 100) + "..."}
+                p.post_info.post_time 
+                    a(href=`/post/${post.id}`) #{post.pub_date}
+    #sidebar_imgs
+        img.sidebar_img(src="https://i.pinimg.com/1200x/03/79/98/037998859ad9fbea827789509560bfbe.jpg" alt="sidebar img 2")
+        img.sidebar_img(src="https://i.pinimg.com/736x/7b/0f/7f/7b0f7fd9a055560aa371e858c60b98c0.jpg" alt="sidebar img 1")
+        img.sidebar_img(src="https://i.pinimg.com/736x/05/5a/00/055a00460322c0f778b27708e97fb579.jpg" alt="sidebar img 3")
+        img.sidebar_img(src="https://i.pinimg.com/736x/b0/24/b5/b024b51dc3097d0dde2feb3400112447.jpg" alt="sidebar img 4")
+    
+    a#newpost(href="/new") make new post
+
+    #pages 
+        if page > 1
+            a.custom_button(href=`/collection/${page - 1}`) previous
+
+        if posts.length > 0
+            a.custom_button(href=`/collection/${page + 1}`) next
+    script(src="/js/home.js", defer)

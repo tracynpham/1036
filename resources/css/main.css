@@ -1,0 +1,355 @@
+/* CSS HEX */
+/* --taupe: #94857Eff;
+--dusty-olive: #678063ff;
+--soft-blossom: #F3BED4ff;
+--linen: #F5EDE5ff;
+--almond-silk: #E8D1CFff; */
+
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap'); /* main text font */
+/* general css */
+header {
+    background-color: rgb(232, 209, 207, 0.5);
+    height: 3rem;
+    padding: 1rem;
+    border: 0.5rem;
+}
+body{
+    background-color :#F5EDE5ff; /* main website background color */
+    margin: 0;
+    font-family: "Ubuntu Mono", monospace;
+    font-weight: 400;
+    font-style: italic;
+}
+nav{
+    display: flex;
+    justify-content: left;
+    gap: 30px;
+    flex-direction: row;
+    /* padding: 10px;
+    border: 100px; */
+}
+nav > a, #newpost{
+    background-color: #F3BED4ff;
+    padding: 10px;
+    font-size: 150%;
+    border-radius: 10px;
+    color: rgb(117, 104, 97);
+}
+
+nav > a:hover, #newpost:hover{
+    background-color: rgb(255, 224, 230);
+    color: rgb(190, 177, 171);
+}
+
+.error{
+    text-align: center;
+}
+
+/* home page css */
+#aboutMe{
+    background-color: #E8D1CFff;
+    width: 30%;
+    position: fixed;
+    bottom: 3rem;
+    left: 3rem;
+    height: 45%;
+}
+
+div#aboutMe > h2{
+    align-items: left;
+    padding-left: 5%;
+    font-size: 3rem;
+}
+
+#photos{
+    display: flex;
+    justify-content: center; 
+    gap: 50px;
+    /* padding-top: 10px; */
+}
+
+.icon{
+    width: 150px;
+    height:150px;
+    border-radius: 100px;
+}
+
+#recent_header{
+    position: fixed;
+    left: 48%;
+    top: 10%;
+}
+
+#posts{
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 40%;
+    width: 30%;
+    top: 20%;
+    gap: 4rem;
+    height: 60%;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    /* scrollbar customization */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-color */
+    scrollbar-color:  rgb(243, 190, 212, 0.5) rgb(103, 128, 99, 0);
+    scrollbar-width: thin;
+} 
+
+.post, #single_post{
+    background-color:ghostwhite;
+    border: 1px solid #94857Eff;
+    border-top: 15px solid #94857Eff;
+    padding: 1rem;
+
+}
+
+.post_info{
+    color: #678063ff;
+}
+
+h2 > a, p > a{
+    color: #678063ff;
+    text-decoration: none;
+}
+
+h2 > a:hover, p > a:hover{
+    color: rgb(153, 185, 148);
+}
+
+.post_time{
+    text-align: right;
+    font-size: small;
+    padding-right: 5%;
+}
+
+.post_text, #single_post_text{
+    padding-left: 1rem;
+}
+
+#sidebar_imgs{
+    padding-top: 1rem;
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    gap: 20px;
+    right: 10%;
+}
+
+.sidebar_img{
+    width: 200px;
+}
+
+#newpost{
+    color: #F3BED4ff;
+    padding: 10px;
+    font-size: 250%;
+    border-radius: 10px;
+    background-color: rgb(117, 104, 97);
+    position: fixed;
+    left: 10%;
+    top: 40%;
+    text-decoration: none;
+}
+
+nav > a:hover, #newpost:hover{
+    color: rgb(255, 224, 230);
+    background-color: rgb(190, 177, 171);
+}
+/* post page css */
+#single_post{
+    /* position: fixed;
+    left: 40%;
+    width: 30%;
+    top: 15%;
+    gap: 3rem;
+    padding-top: 2rem; */
+    margin-top:  20px;
+    margin-left: 40%;
+    width: 30%;
+    padding-top: 2rem; 
+    gap: 3rem;
+} 
+
+#single_post_title{
+    font-size: 2.5rem;
+}
+
+#single_post_text{
+    font-size: 1rem;
+    white-space: pre-wrap;
+}
+
+#post_buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: right;
+}
+
+.custom_button, .x_button{
+    background-color: #F3BED4ff;
+    border-radius: 10px;
+    padding: 5px;
+    color:#678063ff;
+    border: none;
+    cursor: pointer; /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor */
+}
+
+.custom_button:hover, .x_button:hover{
+    color:rgb(152, 179, 148);
+}
+.custom_button:active, .x_button:active{
+    transform: translateY(-2px);
+}
+
+.x_button{
+    border-radius: 10px;
+    font-size:xx-small;
+    height: 15px;
+}
+#post_sidebar{
+    width: 300px;
+    position: fixed;
+    right: 2rem;
+    bottom: 5%;
+}
+
+.comment{
+    display: flex;
+    justify-content: space-between;
+    
+}
+#commentsection{
+    display: flex;
+    flex-direction: column;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    position: fixed;
+    left: 40%;
+    width: 32%;
+    top: 50%;
+    height: 40%;
+    background-color: #F5EDE5ff;
+    gap: 10px;
+    /* scrollbar customization */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-color */
+}
+
+#comments{
+    overflow-y: auto;
+    scrollbar-color:  rgb(243, 190, 212, 0.5) rgb(103, 128, 99, 0);
+    scrollbar-width: thin;
+    background-color: #F5EDE5ff;
+    /* height: 70%; */
+    max-height: 70%;
+}
+
+#commentForm{
+    display: flex;
+    flex-direction: column;
+    justify-content: right;
+    /* text-align: center; */
+    gap: 10px;
+    width: 20%;
+    margin-right: 0;
+    padding-top: 1rem;
+    position: fixed;
+    right: 2%;
+    bottom: 5%;
+}
+form#commentForm > h3{
+    display: flex;
+    flex-direction: column;
+}
+
+#formsection{
+    align-items: right;
+}
+
+/* collections page */
+#pages{
+    position: fixed;
+    left: 50%;
+    width: 30%;
+    bottom: 8%;
+}
+
+/* edit and delete forms for post page */
+#changes{
+    padding-top: 1rem;
+    position: fixed;
+    right: 10%;
+    top: 10%;
+}
+
+#editForm, #deleteForm{
+    display: none;
+    /* display: flex */
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+#editButtons, #deleteButtons{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+}
+
+#deleteForm{
+    margin-top: 4rem;
+    padding-left: 10%;
+    text-align: center;
+}
+
+/* edit success */
+#edit_post_success{
+    text-align: center;
+}
+
+/* new post page */
+#newForm{
+    padding-top: 10rem;
+}
+#newPostForm{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 30%;
+    align-items: center;
+    margin:auto;
+}
+
+#post_sidebar_imgs{
+    /* padding-top: 1rem; */
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    right: 10%;
+    top: 10%;
+}
+
+#post_sidebar_imgs_left{
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    left: 10%;
+    top: 10%;
+}
+
+#postSuccess{
+    /* display: flex; */
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    width: 20%;
+    position: fixed;
+    left: 40%;
+    border-radius: 50px;
+}
